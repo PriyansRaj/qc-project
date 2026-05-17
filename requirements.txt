@@ -1,0 +1,7 @@
+flask
+numpy
+matplotlib
+cryptography
+authlib
+python-dotenv
+requests

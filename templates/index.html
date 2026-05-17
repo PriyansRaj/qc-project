@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure RSA Messaging</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- JSEncrypt library for client-side RSA -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsencrypt/3.3.2/jsencrypt.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="glass">
+            <h1>End-to-End RSA Encrypted Messaging</h1>
+            <p>Exchange keys and send secure messages over HTTP.</p>
+        </header>
+
+        <main>
+            <div class="control-panel glass">
+                <div class="panel-section">
+                    <h2>1. Key Exchange</h2>
+                    <p class="subtitle">Generate frontend RSA keys and exchange public keys with the backend.</p>
+                    <button id="btn-exchange" class="btn btn-primary">Initiate Key Exchange</button>
+                    <div id="exchange-status" class="status-indicator"></div>
+                </div>
+
+                <div class="panel-section">
+                    <h2>2. Send Secure Data</h2>
+                    <p class="subtitle">Encrypt data with the backend's public key and send it.</p>
+                    <textarea id="message-input" placeholder="Enter your secret message here..." disabled></textarea>
+                    <button id="btn-send" class="btn btn-success" disabled>Encrypt & Send Data</button>
+                </div>
+            </div>
+
+            <div class="terminal-panel glass">
+                <div class="terminal-header">
+                    <div class="dots"><span></span><span></span><span></span></div>
+                    <div class="title">System Logs</div>
+                </div>
+                <div id="logs" class="terminal-logs">
+                    <div class="log-entry">System ready. Waiting for key exchange...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
